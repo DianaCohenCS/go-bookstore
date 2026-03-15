@@ -1,0 +1,23 @@
+/* Helper functions for database connection */
+
+package config
+
+import (
+	"github.com/jinzhu/gorm"
+	_ "github.com/jinzhu/gorm/dialects/mysql"
+)
+
+var db *gorm.DB
+
+func Connect() {
+	// configure your database connection here, for example: [USER]:[PASSWORD]@/[DBNAME] .
+	d, err := gorm.Open("mysql", "user:password@/dbname?charset=utf8&parseTime=True&loc=Local")
+	if err != nil {
+		panic("Failed to connect to database!")
+	}
+	db = d
+}
+
+func GetDB() *gorm.DB {
+	return db
+}
